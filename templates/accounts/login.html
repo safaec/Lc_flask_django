@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Connexion - Blog Django{% endblock %}
+
+{% block content %}
+<h2>Connexion</h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    {% if form.non_field_errors %}
+        <p><em style="color: red;">{{ form.non_field_errors.0 }}</em></p>
+    {% endif %}
+    
+    <p>
+        <label>Nom d'utilisateur:</label><br>
+        {{ form.username }}
+        {% if form.username.errors %}
+            <br><em style="color: red;">{{ form.username.errors.0 }}</em>
+        {% endif %}
+    </p>
+    
+    <p>
+        <label>Mot de passe:</label><br>
+        {{ form.password }}
+        {% if form.password.errors %}
+            <br><em style="color: red;">{{ form.password.errors.0 }}</em>
+        {% endif %}
+    </p>
+    
+    <p><button type="submit">Se connecter</button></p>
+</form>
+
+<p>Pas encore de compte ? <a href="{% url 'accounts:register' %}">S'inscrire</a></p>
+<p>
+    <a href="{% url 'blog:home' %}">Accueil</a> | 
+    <a href="{% url 'blog:post_list' %}">Tous les articles</a>
+</p>
+{% endblock %}

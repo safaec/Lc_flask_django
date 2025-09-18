@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Recherche - Blog Django{% endblock %}
+
+{% block content %}
+{% if query %}
+    <h2>🔍 Résultats de recherche pour "{{ query }}"</h2>
+    
+    {% if results_count > 0 %}
+        <p>
+            <strong>{{ results_count }}</strong> article{{ results_count|pluralize }} trouvé{{ results_count|pluralize }}
+        </p>
+        
+        {% for post in posts %}
+            <div>
+                <h3><a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a></h3>
+                <p>
+                    Par <strong>{{ post.author.username }}</strong> 
+                    le {{ post.created_at|date:"d/m/Y à H:i" }}
+                </p>
+                <p>
+                    {{ post.content|truncatewords:30 }}
+                </p>
+                <a href="{% url 'blog:post_detail' post.pk %}">Lire la suite →</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div>
+            <p>😔 Aucun article trouvé pour "{{ query }}"</p>
+            <p>Essayez avec d'autres mots-clés ou <a href="{% url 'blog:post_list' %}">consultez tous les articles</a>.</p>
+        </div>
+    {% endif %}
+{% else %}
+    <h2>🔍 Recherche d'articles</h2>
+    <p>Utilisez la barre de recherche ci-dessus pour trouver des articles.</p>
+    <p><a href="{% url 'blog:post_list' %}">Voir tous les articles</a></p>
+{% endif %}
+{% endblock %}

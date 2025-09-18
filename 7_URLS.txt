@@ -1,0 +1,22 @@
+
+================================================================================
+                     7. INTRODUCTION AUX URLS
+================================================================================
+
+CONCEPT : Les URLs définissent les routes de l'application et associent
+les adresses web aux vues correspondantes.
+
+ÉTAPE 7.1 : Création de vues supplémentaires pour tester
+- Dans blog/views.py :
+
+ÉTAPE 7.2 : Création des templates correspondants
+- Créer templates/blog/about.html :
+- Créer templates/blog/contact.html :
+
+ÉTAPE 7.3 : Configuration des URLs du blog
+- Dans blog/urls.py :
+
+Résumé 
+* Les URLs permettent de relier une adresse à une vue.
+* Une vue peut renvoyer soit du texte (`HttpResponse`), soit un template (`render`).
+* Un template est un fichier HTML dynamique qui peut afficher des variables et du code logique.

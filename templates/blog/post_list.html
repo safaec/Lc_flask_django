@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Tous les articles - Blog Django{% endblock %}
+
+{% block content %}
+<h2>Tous les articles</h2>
+
+{% if user.is_authenticated %}
+    <p><a href="{% url 'blog:post_create' %}">Créer un article</a></p>
+{% endif %}
+
+{% if posts %}
+    {% for post in posts %}
+        <h3><a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a></h3>
+        <p>{{ post.content|truncatewords:50 }}</p>
+        <p><em>Par {{ post.author.username }} le {{ post.created_at|date:"d F Y à H:i" }}</em></p>
+        
+        {% if user.is_authenticated and post.author == user %}
+            <p>
+                <a href="{% url 'blog:post_update' post.pk %}">Modifier</a> | 
+                <a href="{% url 'blog:post_delete' post.pk %}">Supprimer</a>
+            </p>
+        {% endif %}
+        <hr>
+    {% endfor %}
+    
+    <p>
+        <a href="{% url 'blog:home' %}">Retour à l'accueil</a>
+        {% if user.is_authenticated %}
+            | <a href="{% url 'accounts:profile' %}">Mon profil</a>
+        {% endif %}
+    </p>
+{% else %}
+    <h3>Aucun article trouvé</h3>
+    <p>Soyez le premier à publier un article !</p>
+    {% if user.is_authenticated %}
+        <p><a href="{% url 'blog:post_create' %}">Créer un article</a></p>
+    {% else %}
+        <p><a href="{% url 'accounts:login' %}">Se connecter pour créer un article</a></p>
+    {% endif %}
+{% endif %}
+{% endblock %}

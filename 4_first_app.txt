@@ -1,0 +1,122 @@
+================================================================================
+                    4. CRÉATION DE LA PREMIÈRE APPLICATION
+================================================================================
+
+CONCEPT : Un projet Django peut contenir plusieurs applications (ex : blog, boutique, forum…).
+Une application est un module indépendant qui gère une partie du site.
+Ici, tu crées une app blog qui gérera une petite partie du site (par exemple une page d’accueil).
+
+ÉTAPE 4.1 : Création de l'application blog
+- Commande : python manage.py startapp blog
+- Structure créée :
+  blog/
+  ├── __init__.py
+  ├── admin.py
+  ├── apps.py
+  ├── models.py
+  ├── tests.py
+  ├── views.py
+  └── migrations/
+
+### Rôle des fichiers :
+* views.py → logique de ce que chaque page affiche.
+* models.py → définition des tables de base de données.
+* urls.py → les routes de chaque app
+* admin.py → permet d’enregistrer des modèles dans l’interface d’administration.
+* migrations/ → fichiers qui enregistrent les changements de base de données.
+
+ÉTAPE 4.2 : Enregistrement de l'application
+- Dans settings.py, ajouter 'blog' dans INSTALLED_APPS :
+  INSTALLED_APPS = [
+      'django.contrib.admin',
+      'django.contrib.auth',
+      'django.contrib.contenttypes',
+      'django.contrib.sessions',
+      'django.contrib.messages',
+      'django.contrib.staticfiles',
+      'blog',  # ← Nouvelle application
+  ]
+
+Django doit savoir quelles apps existent pour les prendre en compte.
+Si tu oublies cette étape, Django ne "voit" pas ton application.
+
+==========
+Différence FLASK vs Django
+
+🏗️ Flask : tout est une route
+
+Dans Flask, tu as une seule "application" (app = Flask(__name__)) et tu définis directement des routes dessus.
+Si tu veux gérer un utilisateur, tu feras par exemple :
+
+@app.route("/user/<int:id>")
+def user_detail(id):
+    return f"Utilisateur {id}"
+
+@app.route("/user/<int:id>/info")
+def user_info(id):
+    return f"Infos de l’utilisateur {id}"
+
+@app.route("/user/<int:id>/cart")
+def user_cart(id):
+    return f"Panier de l’utilisateur {id}"
+
+👉 Résultat : tu as plein de routes, mais elles appartiennent toutes à la même "application".
+C’est toi qui dois organiser ça manuellement (souvent avec des Blueprints si ça devient gros).
+
+🏗️ Django : on découpe en apps
+
+Django considère qu’un projet peut être constitué de plusieurs domaines fonctionnels.
+
+Exemple :
+une app users → gère /user/<id>, /user/<id>/info, /user/<id>/cart...
+une app products → gère /products/, /products/<id>/...
+une app orders → gère /orders/, /orders/<id>/...
+
+👉 Chaque app est comme un petit module indépendant, avec :
+ses propres routes (urls.py),
+ses propres vues (views.py),
+ses propres modèles (models.py),
+et éventuellement ses templates.
+
+Exemple avec une app users en Django :
+
+users/views.py
+from django.http import HttpResponse
+def user_detail(request, id):
+    return HttpResponse(f"Utilisateur {id}")
+def user_info(request, id):
+    return HttpResponse(f"Infos de l’utilisateur {id}")
+def user_cart(request, id):
+    return HttpResponse(f"Panier de l’utilisateur {id}")
+
+users/urls.py
+from django.urls import path
+from . import views
+urlpatterns = [
+    path("<int:id>/", views.user_detail, name="user_detail"),
+    path("<int:id>/info/", views.user_info, name="user_info"),
+    path("<int:id>/cart/", views.user_cart, name="user_cart"),
+]
+
+mysite/urls.py (projet principal)
+from django.contrib import admin
+from django.urls import path, include
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('user/', include('users.urls')),  # on "branche" toutes les routes users
+]
+
+👉 Résultat :
+/user/42/ → affiche "Utilisateur 42"
+/user/42/info/ → affiche "Infos de l’utilisateur 42"
+/user/42/cart/ → affiche "Panier de l’utilisateur 42"
+
+🧠 Différence clé : organisation
+Flask : une seule "app", toutes les routes au même niveau (à moins d’ajouter des Blueprints pour mieux structurer).
+Django : une "app" = un domaine fonctionnel. Chaque app a plusieurs routes internes.
+C’est comme si :
+Flask te donne une boîte géante de routes, et tu t’organises toi-même.
+Django te donne plusieurs boîtes (apps), et tu ranges les routes liées ensemble.
+
+
+ÉTAPE 4.3 : Création et enregistrement de l'application accounts

@@ -1,0 +1,56 @@
+================================================================================
+                     5. INTRODUCTION AUX VUES (VIEWS)
+================================================================================
+
+CONCEPT : Les vues sont des fonctions Python qui reçoivent une requête HTTP
+et retournent une réponse HTTP. Elles constituent la logique métier de l'application.
+
+ÉTAPE 5.1 : Création de la première vue simple
+- Dans blog/views.py :
+```python
+from django.http import HttpResponse
+
+def home_view(request):
+    return HttpResponse("<h1>Bienvenue sur mon blog !</h1>")
+```
+- request contient toutes les infos de la requête (méthode GET/POST, utilisateur connecté, cookies…).
+- HttpResponse("...") renvoie une réponse brute (du texte).
+👉 Plus tard, au lieu de texte brut, on utilisera des templates HTML.
+
+ÉTAPE 5.2 : Configuration des URLs
+- Créer blog/urls.py :
+```python
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home_view, name='home'),
+]
+```
+
+- Modifier blog_project/urls.py :
+```python
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('blog.urls')),
+]
+```
+
+Cela permet de découper ton projet en plusieurs fichiers de routes (plutôt que tout mettre dans urls.py principal).
+
+ÉTAPE 5.3 : Test de la première vue
+- Lancer le serveur : python manage.py runserver
+- Visiter http://127.0.0.1:8000
+- Voir le message "Bienvenue sur mon blog !"
+
+WORFLOW :
+Quand tu vas sur :
+- 👉 http://127.0.0.1:8000/
+- Django passe par mysite/urls.py → trouve include('hello.urls').
+- Django va dans hello/urls.py → trouve path('', views.home).
+- Django appelle home(request) dans views.py.
+- home renvoie "Bienvenue dans Django 🚀".
+- Le navigateur affiche ce texte.

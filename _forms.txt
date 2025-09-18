@@ -1,0 +1,64 @@
+================================================================================
+                     9. INTRODUCTION AUX FORMULAIRES (FORMS)
+================================================================================
+
+CONCEPT : Les formulaires Django permettent de créer, valider et traiter
+les données saisies par les utilisateurs.
+
+ÉTAPE 9.1 : Création du formulaire PostForm
+- Créer blog/forms.py :
+```python
+from django import forms
+from .models import Post
+
+class PostForm(forms.ModelForm):
+    class Meta:
+        model = Post
+        fields = ['title', 'content']
+        labels = {
+            'title': 'Titre',
+            'content': 'Contenu',
+        }
+        widgets = {
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
+            'content': forms.Textarea(attrs={'class': 'form-control', 'rows': 10}),
+        }
+```
+
+ÉTAPE 9.2 : Création du formulaire de recherche
+- Ajouter dans blog/forms.py :
+```python
+class SearchForm(forms.Form):
+    query = forms.CharField(
+        max_length=200,
+        label='Rechercher',
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Rechercher dans les articles...'
+        })
+    )
+```
+
+ÉTAPE 9.3 : Utilisation des formulaires dans les vues
+- Modifier blog/views.py pour utiliser les formulaires :
+```python
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from .models import Post
+from .forms import PostForm, SearchForm
+
+def post_create_view(request):
+    if request.method == 'POST':
+        form = PostForm(request.POST)
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.author = request.user
+            post.save()
+            messages.success(request, 'Article créé avec succès !')
+            return redirect('blog:post_detail', pk=post.pk)
+    else:
+        form = PostForm()
+    return render(request, 'blog/post_form.html', {'form': form})
+```
+

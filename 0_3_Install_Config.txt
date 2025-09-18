@@ -1,0 +1,91 @@
+================================================================================
+                    GUIDE COMPLET DJANGO - CRÉATION D'UN BLOG
+================================================================================
+
+Ce guide détaille étape par étape la création d'un blog complet avec Django,
+en introduisant progressivement les concepts fondamentaux pour les débutants.
+
+================================================================================
+                            TABLE DES MATIÈRES
+================================================================================
+
+1. PRÉPARATION DE L'ENVIRONNEMENT
+2. CRÉATION DU PROJET DJANGO
+3. CONFIGURATION INITIALE
+4. CRÉATION DE LA PREMIÈRE APPLICATION
+5. INTRODUCTION AUX VUES (VIEWS)
+6. INTRODUCTION AUX TEMPLATES
+7. INTRODUCTION AUX URLS
+8. INTRODUCTION AUX MODÈLES (MODELS)
+9. INTRODUCTION AUX FORMULAIRES (FORMS)
+10. INTRODUCTION À L'AUTHENTIFICATION
+11. CRÉATION D'UNE DEUXIÈME APPLICATION
+12. FONCTIONNALITÉS AVANCÉES
+13. DÉPLOIEMENT ET FINALISATION
+
+================================================================================
+                        1. PRÉPARATION DE L'ENVIRONNEMENT
+================================================================================
+
+ÉTAPE 1.1 : Installation de Python
+- Télécharger Python depuis python.org
+- Vérifier l'installation : python --version
+
+ÉTAPE 1.2 : Création d'un environnement virtuel
+- Créer un dossier pour le projet : mkdir django_cours
+- Se déplacer dans le dossier : cd django_cours
+- Créer l'environnement virtuel : python3 -m venv venv
+- Activer l'environnement virtuel :
+  * Windows : venv\Scripts\activate
+  * Mac/Linux : source venv/bin/activate
+
+ÉTAPE 1.3 : Installation de Django
+- Installer Django : pip install django
+- Vérifier l'installation : django-admin --version
+
+================================================================================
+                        2. CRÉATION DU PROJET DJANGO
+================================================================================
+
+ÉTAPE 2.1 : Création du projet principal
+Un projet Django est l’enveloppe principale (la configuration globale).
+- Commande : django-admin startproject blog_project
+- Structure créée :
+  blog_project/
+  ├── blog_project/
+  │   ├── __init__.py
+  │   ├── settings.py
+  │   ├── urls.py
+  │   ├── wsgi.py
+  │   └── asgi.py
+  └── manage.py
+
+- django-admin est un outil fourni par Django pour automatiser certaines tâches.
+- startproject crée la structure de base d’un projet Django.
+- blog_project est le nom de ton projet. 
+
+### Rôle des fichiers :
+* manage.py → script de gestion (lancer le serveur, migrations, etc.).
+* settings.py → toutes les configurations du projet (base de données, apps, langue, sécurité).
+* urls.py → définit le plan de navigation (quelles pages existent).
+* wsgi.py / asgi.py → interface avec le serveur web. (WSGI = synchrone, ASGI = asynchrone).
+
+ÉTAPE 2.2 : Test du serveur de développement
+- Se déplacer dans le projet : cd blog_project
+- Lancer le serveur : python manage.py runserver
+        - manage.py est le chef d’orchestre de ton projet Django.
+        - runserver lance un serveur web local pour tester ton site.
+- Ouvrir http://127.0.0.1:8000 dans le navigateur
+- Voir la page d'accueil Django par défaut (“The install worked successfully! Congratulations!”). 
+
+
+================================================================================
+                        3. CONFIGURATION INITIALE
+================================================================================
+
+ÉTAPE 3.1 : Configuration des paramètres de base (settings.py)
+- Ajouter le dossier templates dans TEMPLATES :
+  'DIRS': [BASE_DIR / 'templates']
+
+
+

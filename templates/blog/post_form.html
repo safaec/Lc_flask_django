@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Blog Django{% endblock %}
+
+{% block content %}
+<h2>{{ title }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <p>
+        <label>{{ form.title.label }}:</label><br>
+        {{ form.title }}
+        {% if form.title.errors %}
+            <br><em style="color: red;">{{ form.title.errors.0 }}</em>
+        {% endif %}
+    </p>
+    
+    <p>
+        <label>{{ form.content.label }}:</label><br>
+        {{ form.content }}
+        {% if form.content.errors %}
+            <br><em style="color: red;">{{ form.content.errors.0 }}</em>
+        {% endif %}
+    </p>
+    
+    <p>
+        <a href="{% url 'blog:post_list' %}">Annuler</a> | 
+        <a href="{% url 'blog:home' %}">Accueil</a> | 
+        <button type="submit">
+            {% if 'Créer' in title %}Créer l'article{% else %}Mettre à jour{% endif %}
+        </button>
+    </p>
+</form>
+{% endblock %}

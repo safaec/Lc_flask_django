@@ -1,0 +1,162 @@
+================================================================================
+                     6. INTRODUCTION AUX TEMPLATES
+================================================================================
+CONCEPT : Les templates sont des fichiers HTML avec du code Django pour
+afficher dynamiquement les données.
+
+================================================================================
+6.1 BASE DES TEMPLATES HTML 
+
+Jusqu’ici, tu as écrit :
+def home_view(request):
+    return HttpResponse("<h1>Bienvenue sur mon blog !</h1>")
+
+👉 Problème : on ne peut afficher que du texte brut.
+Si tu veux une page web complète avec HTML, CSS, JS, tu dois utiliser les templates de Django.
+
+Qu’est-ce qu’un Template ?
+
+Un template est un fichier HTML dans lequel tu peux :
+* écrire du HTML classique (structure de ta page),
+* insérer du code dynamique grâce au moteur de templates Django (syntaxe `{% ... %}` et `{{ ... }}`).
+
+ÉTAPE 6.1 : Création du dossier templates
+- Commande : mkdir templates
+
+ÉTAPE 6.2 : Création d'un template simple pour commencer
+- Créer templates/blog/home.html ajout le script html :
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Accueil</title>
+</head>
+<body>
+    <h1>Bienvenue {{ username }}</h1>
+    <p>Nous sommes le {{ date }}</p>
+</body>
+</html>
+```
+
+👉 Ici `{{ user }}` et `{{ date }}` seront remplacés par des variables envoyées depuis la vue.
+
+ÉTAPE 6.3 : Modification de la vue pour utiliser le template
+- Modifier blog/views.py :
+```python
+from django.shortcuts import render
+
+from datetime import datetime
+def home_view(request):
+    context = {
+        "username": "Safae",
+        "date": datetime.now().strftime("%d/%m/%Y %H:%M"),
+    } 
+    return render(request, 'blog/home.html, context)
+```
+
+🔹 Qu’est-ce que le context ?
+En Django, quand une vue (ta fonction home) envoie une réponse avec un template (home.html), 
+elle peut lui transmettre des données dynamiques.
+Ces données sont mises dans un dictionnaire Python, qu’on appelle context.
+
+👉 Définition simple :
+Le context est un dictionnaire qui contient les variables qu’on veut rendre accessibles dans le template.
+
+🔹 Ce qu’il faut retenir
+Le context est toujours un dictionnaire Python.
+La clé du dictionnaire devient une variable utilisable dans le template.
+Tu peux passer des chaînes ("Alice"), des nombres (25), des listes (["a","b"]), 
+des dictionnaires imbriqués, ou même des objets Django (comme un utilisateur ou une QuerySet).
+
+🔹 Pourquoi c’est puissant ?
+Parce que ça sépare la logique Python (views.py) de l’affichage HTML (templates).
+En views.py → tu prépares les données.
+En home.html → tu les affiches.
+
+Cette séparation rend ton code beaucoup plus clair et maintenable, surtout dans des gros projets.
+
+================================================================================
+6.2 TEMPLATES HTML ET HERITAGE
+
+Si tu faisais une page HTML pour chaque vue, tu devrais répéter à chaque fois :
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon site</title>
+</head>
+<body>
+    <header>Mon menu</header>
+
+    <!-- contenu qui change -->
+    <h1>Bienvenue</h1>
+
+    <footer>© 2025</footer>
+</body>
+</html>
+```
+
+➡️ Du code copié/collé partout (mauvaise pratique).
+
+Solution : `extends`
+
+Django propose un système d’héritage de templates.
+
+* Tu crées un fichier de base (`base.html`) avec la structure commune (header, footer, CSS...).
+* Chaque autre page (ex. `profil.html`, `login.html`) hérite de base.html grâce à :
+
+```django
+{% extends "base.html" %}
+```
+ÉTAPE 6.3 : Création du fichier de base
+- Créer le fichier templates/base.html
+- Ajouter le script html :
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Blog Django{% endblock %}</title>
+</head>
+<body>
+    <h1>Mon Blog Django</h1>
+    {% block content %}
+    {% endblock %}
+    <hr>
+    <p><em>Mon Blog Django - Un projet d'apprentissage</em></p>
+</body>
+</html>
+
+
+ÉTAPE 6.4 : Modification du template pour utiliser base.html :
+{% extends 'base.html' %}
+{% block title %}Accueil - Blog Django{% endblock %}
+{% block content %}
+{% endblock %}
+
+Résultat
+* Toutes les pages gardent le même header, footer, style.
+* Seul le bloc `{% block content %}` change.
+* Tu modifies `base.html` → toutes les pages héritées se mettent à jour automatiquement.
+
+ Rappel : le `<title>` en HTML
+Dans un document HTML, la balise `<title>` c’est ce qui apparaît :
+* en haut de l’onglet du navigateur 🖥️
+* dans les résultats Google (SEO)
+* dans les favoris quand on enregistre une page
+## Pourquoi utiliser `{% block title %}`
+Si tu mets un titre fixe dans `base.html`, toutes tes pages auront le même titre (ex : “Mon site”).
+➡️ Pas pratique pour différencier les pages.
+Avec un bloc `title`, chaque page peut surcharger le titre dans l’onglet, sans répéter tout le `<head>`.
+👉 En bref :
+`block title` sert uniquement à personnaliser le texte dans l’onglet du navigateur pour chaque page, 
+tout en évitant de recopier le `<head>` complet dans tous tes fichiers.
+
+
+CONCEPTS TEMPLATE IMPORTANTS :
+- {% extends 'base.html' %} : Hérite du template de base
+- {% block content %} : Zone personnalisable
+- {{ variable }} : Affichage d'une variable
+- {% if condition %} : Logique conditionnelle
+- {% for item in list %} : Boucles

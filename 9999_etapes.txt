@@ -1,0 +1,13 @@
+Pour chaque page créee sivre ce process : 
+
+2. Création/modification du modèle
+3. Écriture de la vue
+4. Configuration de l'URL
+5. Création du template
+6. Test et débogage
+
+SUITE DU PROCESS :
+
+1 Création de la page post pour avoir la liste de tous les posts 
+2 Création de la barre de recherche
+3 Accounts créatoind de toute les pages une par une 

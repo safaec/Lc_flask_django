@@ -1,0 +1,143 @@
+================================================================================
+                     12. CREATION DE LA PAGE DE CHAQUE POSTS
+================================================================================
+Pour chaque page créee sivre ce process : 
+
+2. Création/modification du modèle
+3. Écriture de la vue
+4. Configuration de l'URL
+5. Création du template
+6. Test et débogage
+
+OBJECTIF : Création d'une page pour chaque posts 
+
+==========
+CREATION DU MODEL
+La page post utilise le model POST
+
+==========
+ CREATION DE LA VUE 
+
+ETAPE 12.1 : Dans `blog/views.py`, la fonction la plus simple pour afficher un article
+
+```python
+from django.shortcuts import render, get_object_or_404
+def post_detail_view(request, pk):
+    post = get_object_or_404(Post, pk=pk)  # Récupère l'article par son ID
+    return render(request, 'blog/post_detail.html', {'post': post})
+```
+- (pk) = paramètre reçu de l'URL (Primary Key = clé primaire = ID unique)
+- `pk` = l'identifiant unique de l'article (1, 2, 3, etc.)
+- `get_object_or_404` = "Trouve cet article, sinon affiche une erreur 404"
+    # Django gère automatiquement l'erreur 404
+    -  Premier argument : Le Modèle (obligatoire)
+        Post = le modèle (table de base de données)
+        Type : Classe de modèle Django (Post, User, Article, etc.)
+        Rôle : Indique dans quelle table chercher
+    - Arguments nommés : Les critères de recherche (obligatoire)
+        pk=pk = "trouve l'article où l'ID = pk"
+        Type : Arguments nommés (kwargs)
+        Rôle : Conditions pour trouver l'objet
+- `render` = "Affiche le template avec les données de l'article"
+
+
+==========
+ CONFIGURATION DE L'URL 
+
+ETAPE 12.2 : Dans `blog/urls.py` 
+
+```python
+path('post/<int:pk>/', views.post_detail_view, name='post_detail'),
+```
+
+- `post/<int:pk>/` = l'URL sera `/post/1/`, `/post/2/`, etc.
+        - post/ = partie fixe de l'URL
+        - <int:pk> = partie dynamique :
+            < > = délimiteurs pour la partie variable
+            int = type de données attendu (entier)
+            pk = nom du paramètre qui sera passé à la vue
+- `name='post_detail'` = un nom pour faire des liens facilement
+
+
+==========
+ CREATION DU HTML 
+
+ETAPE 12.3 : Dans `templates/blog/post_detail.html` 
+
+```html
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} - Blog Django{% endblock %}
+{% block content %}
+<h3>{{ post.title }}</h3>
+<p><em>Par {{ post.author.username }} le {{ post.created_at}}</em></p>
+{{ post.content|linebreaks }}
+{% endblock %}
+```
+
+- `{{ post.title }}` = affiche le titre de l'article
+- `{{ post.author.username }}` = affiche le nom de l'auteur
+- `{{ post.content|linebreaks }}` = affiche le contenu avec les retours à la ligne
+
+==========
+L'Intégration avec la Liste des Posts
+
+ETAPE 12.4 : Dans `templates/blog/post_list.html` et home.html, chaque article a un lien 
+
+```html
+<h3><a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a></h3>
+```
+
+- `{% url 'blog:post_detail' post.pk %}` = crée un lien vers la page de détail
+    - {% url %} = tag Django pour générer des URLs
+    - 'blog:post_detail' = nom de l'URL (app:nom)
+        - blog = nom de l'application
+        - post_detail = nom de l'URL
+    - post.pk = valeur à passer au paramètre pk
+
+Comment ça marche :
+1. Django regarde l'URL nommée blog:post_detail
+2. Il trouve le pattern 'post/<int:pk>/'
+3. Il remplace <int:pk> par la valeur de post.pk
+4. Il génère l'URL finale
+    Exemples concrets :
+    Si post.pk = 1 → génère /post/1/
+
+==========
+Le Flux Complet 
+
+1. Liste des articles (`/posts/`) → Affiche tous les articles avec des liens
+2. Clic sur un titre → Va vers `/post/1/` (par exemple)
+3. URL routing → Django voit `post/<int:pk>/` et appelle `post_detail_view`
+4. Vue → Récupère l'article avec l'ID 1
+5. Template → Affiche les détails de l'article
+
+
+#### Étape 1 : L'utilisateur clique sur un lien
+```html
+<!-- Dans post_list.html -->
+<a href="{% url 'blog:post_detail' post.pk %}">Mon Premier Article</a>
+```
+- `post.pk = 1` (par exemple)
+- Django génère : `href="/post/1/"`
+
+#### Étape 2 : L'URL est traitée
+```
+URL demandée : /post/1/
+Pattern : post/<int:pk>/
+Match ! pk = 1
+```
+
+#### Étape 3 : La vue est appelée
+```python
+def post_detail_view(request, pk):  # pk = 1
+    post = get_object_or_404(Post, pk=pk)  # pk = 1
+    # Django fait : SELECT * FROM Post WHERE id = 1
+    return render(request, 'blog/post_detail.html', {'post': post})
+```
+
+#### Étape 4 : Le template est rendu
+```html
+<!-- Dans post_detail.html -->
+<h2>{{ post.title }}</h2>  <!-- Affiche le titre de l'article ID=1 -->
+```
+

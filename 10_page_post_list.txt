@@ -1,0 +1,46 @@
+================================================================================
+                     10. CREATION DE LA PAGE POST
+================================================================================
+Pour chaque page créee sivre ce process : 
+
+2. Création/modification du modèle
+3. Écriture de la vue
+4. Configuration de l'URL
+5. Création du template
+6. Test et débogage
+
+OBJECTIF : Création d'une page avec la list de tous les posts 
+
+==========
+CREATION DU MODEL
+La page post utilise le model POST
+
+==========
+ CREATION DE LA VUE post_list_view
+
+-> Pour afficher la liste des articles dans la page d'acceuil, nous devons passer par la vue.
+
+ETAPE 10.1 : Création de la vue post_list_view
+
+```python
+def post_list_view(request):
+    posts = Post.objects.all()  # Tous les articles
+    return render(request, 'blog/post_list.html', {'posts': posts})
+```
+- Le même principe que la home_view 
+
+==========
+ CONFIGURATION DE L'URL 
+
+ETAPE 10.2 : Ajout du chemin au fichier blog/urls.py
+urlpatterns = [
+    path('posts/', views.post_list_view, name='post_list'), 
+    ]
+==========
+ CREATION DU HTML post_list 
+
+ -> Un template est un fichier HTML avec des "trous" que Django remplit avec des données.
+
+ETAPE 10.3 : Création du html `post_list.html` :
+- Le même principe que le home.html
+

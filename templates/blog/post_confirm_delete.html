@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer l'article - Blog Django{% endblock %}
+
+{% block content %}
+<h2>Confirmer la suppression</h2>
+<p>Êtes-vous sûr de vouloir supprimer l'article :</p>
+<h3>{{ post.title }}</h3>
+<p><em>Cette action est irréversible.</em></p>
+
+<form method="post">
+    {% csrf_token %}
+    <p>
+        <a href="{% url 'blog:post_detail' post.pk %}">Annuler</a> | 
+        <a href="{% url 'blog:post_list' %}">Tous les articles</a> | 
+        <button type="submit">Oui, supprimer</button>
+    </p>
+</form>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscription - Blog Django{% endblock %}
+
+{% block content %}
+<h2>Inscription</h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <p>
+        <label>{{ form.username.label }}:</label><br>
+        {{ form.username }}
+        {% if form.username.errors %}
+            <br><em style="color: red;">{{ form.username.errors.0 }}</em>
+        {% endif %}
+        {% if form.username.help_text %}
+            <br><em>{{ form.username.help_text }}</em>
+        {% endif %}
+    </p>
+    
+    <p>
+        <label>{{ form.first_name.label }}:</label><br>
+        {{ form.first_name }}
+        {% if form.first_name.errors %}
+            <br><em style="color: red;">{{ form.first_name.errors.0 }}</em>
+        {% endif %}
+    </p>
+    
+    <p>
+        <label>{{ form.last_name.label }}:</label><br>
+        {{ form.last_name }}
+        {% if form.last_name.errors %}
+            <br><em style="color: red;">{{ form.last_name.errors.0 }}</em>
+        {% endif %}
+    </p>
+    
+    <p>
+        <label>{{ form.email.label }}:</label><br>
+        {{ form.email }}
+        {% if form.email.errors %}
+            <br><em style="color: red;">{{ form.email.errors.0 }}</em>
+        {% endif %}
+    </p>
+    
+    <p>
+        <label>Mot de passe:</label><br>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+            <br><em style="color: red;">{{ form.password1.errors.0 }}</em>
+        {% endif %}
+        {% if form.password1.help_text %}
+            <br><em>{{ form.password1.help_text }}</em>
+        {% endif %}
+    </p>
+    
+    <p>
+        <label>Confirmation du mot de passe:</label><br>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+            <br><em style="color: red;">{{ form.password2.errors.0 }}</em>
+        {% endif %}
+        {% if form.password2.help_text %}
+            <br><em>{{ form.password2.help_text }}</em>
+        {% endif %}
+    </p>
+    
+    <p><button type="submit">S'inscrire</button></p>
+</form>
+
+<p>Déjà un compte ? <a href="{% url 'accounts:login' %}">Se connecter</a></p>
+<p>
+    <a href="{% url 'blog:home' %}">Accueil</a> | 
+    <a href="{% url 'blog:post_list' %}">Tous les articles</a>
+</p>
+{% endblock %}
